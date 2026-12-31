@@ -1,0 +1,131 @@
+<!-- ================= ĐĂNG NHẬP VÀ ĐĂNG KÝ ================= -->
+  <div class="modal-backdrop" id="authBackdrop" aria-hidden="true">
+    <div class="modal-card auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button type="button" class="modal-close" id="authCloseBtn" aria-label="Đóng cửa sổ">✕</button>
+      <div class="auth-header">
+        <span class="section-eyebrow">MAISON AURA PRIVÉ</span>
+        <h3 id="authModalTitle">Thành Viên &amp; Quản Trị</h3>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-auth-tab="login">Đăng nhập</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Đăng ký tài khoản</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-error is-hidden" id="loginError"></div>
+        <div class="field-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="vd: admin@maisonaura.vn" required />
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Nhập mật khẩu..." required />
+            <button type="button" class="toggle-pw" data-target="loginPassword" aria-label="Hiện mật khẩu">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+
+        <div class="demo-login-box">
+          <span>Truy cập nhanh để trải nghiệm:</span>
+          <div class="demo-btn-row">
+            <button type="button" class="demo-fill-btn" id="fillAdminDemoBtn">✦ Admin (admin@maisonaura.vn)</button>
+            <button type="button" class="demo-fill-btn" id="fillUserDemoBtn">Khách hàng mẫu</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form is-hidden">
+        <div class="form-error is-hidden" id="registerError"></div>
+        <div class="field-group">
+          <label for="regName">Họ và tên</label>
+          <input type="text" id="regName" placeholder="Nguyễn Minh Anh" required />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="minhanh@gmail.com" required />
+          </div>
+          <div class="field-group">
+            <label for="regPhone">Số điện thoại</label>
+            <input type="tel" id="regPhone" placeholder="0901 234 567" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" placeholder="••••••" minlength="6" required />
+              <button type="button" class="toggle-pw" data-target="regPassword" aria-label="Hiện mật khẩu">👁</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="regConfirm">Xác nhận mật khẩu</label>
+            <input type="password" id="regConfirm" placeholder="••••••" minlength="6" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Tạo tài khoản &amp; Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= HỒ SƠ VÀ ĐƠN HÀNG ================= -->
+  <div class="modal-backdrop" id="profileBackdrop" aria-hidden="true">
+    <div class="modal-card profile-modal" role="dialog" aria-modal="true" aria-label="Hồ sơ và đơn hàng">
+      <button type="button" class="modal-close" id="profileCloseBtn" aria-label="Đóng">✕</button>
+      <div class="profile-head">
+        <div class="profile-avatar-lg" id="profileAvatarLg">MA</div>
+        <div>
+          <span class="section-eyebrow" id="profileRoleLabel">THÀNH VIÊN</span>
+          <h3 id="profileName">Tên người dùng</h3>
+          <p id="profileContact">email@maisonaura.vn • 0900 000 000</p>
+        </div>
+      </div>
+      <div class="profile-orders-wrap">
+        <h4>Lịch sử đơn hàng của bạn</h4>
+        <div id="profileOrdersList" class="profile-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= THANH TOÁN VÀ GIAO HÀNG ================= -->
+  <div class="modal-backdrop" id="checkoutBackdrop" aria-hidden="true">
+    <div class="modal-card checkout-modal" role="dialog" aria-modal="true" aria-label="Xác nhận đặt hàng">
+      <button type="button" class="modal-close" id="checkoutCloseBtn" aria-label="Đóng">✕</button>
+      <span class="section-eyebrow">HOÀN TẤT ĐƠN HÀNG</span>
+      <h3>Thông Tin Giao Hàng</h3>
+      <form id="checkoutForm" class="auth-form">
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="chkName">Họ tên người nhận</label>
+            <input type="text" id="chkName" required />
+          </div>
+          <div class="field-group">
+            <label for="chkPhone">Số điện thoại</label>
+            <input type="tel" id="chkPhone" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="chkEmail">Email nhận thông báo</label>
+          <input type="email" id="chkEmail" required />
+        </div>
+        <div class="field-group">
+          <label for="chkAddress">Địa chỉ giao hàng</label>
+          <input type="text" id="chkAddress" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP" required />
+        </div>
+        <div class="field-group">
+          <label for="chkPayment">Phương thức thanh toán</label>
+          <select id="chkPayment">
+            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+            <option value="QR">Chuyển khoản VietQR / Ngân hàng</option>
+            <option value="Card">Thẻ quốc tế Visa / Mastercard</option>
+          </select>
+        </div>
+        <div class="checkout-summary-box" id="checkoutSummaryBox"></div>
+        <button type="submit" class="btn btn-primary btn-full">Xác nhận đặt hàng</button>
+      </form>
+    </div>
+  </div>

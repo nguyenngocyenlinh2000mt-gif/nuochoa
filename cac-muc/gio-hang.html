@@ -1,0 +1,32 @@
+<!-- ================= NGĂN GIỎ HÀNG ================= -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng của bạn" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <div>
+        <h3>Giỏ Hàng Của Bạn</h3>
+        <span class="cart-sub" id="cartItemLabel">0 sản phẩm</span>
+      </div>
+      <button class="close-drawer-btn" id="cartCloseBtn" aria-label="Đóng giỏ hàng">✕</button>
+    </div>
+
+    <div class="cart-free-ship" id="cartFreeShip">
+      <p id="freeShipText">Mua thêm <strong>1.500.000₫</strong> để được miễn phí vận chuyển</p>
+      <div class="ship-bar"><span id="freeShipBar" style="width: 0%"></span></div>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <label class="gift-wrap-toggle">
+        <input type="checkbox" id="giftWrapCheck" />
+        <span>Gói hộp lụa thủ công &amp; thiệp sáp niêm phong (+50.000₫)</span>
+      </label>
+      <div class="cart-subtotal-row">
+        <span>Tạm tính</span>
+        <strong id="cartSubtotal">0₫</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-checkout" id="checkoutBtn">Tiến hành đặt hàng</button>
+    </div>
+  </aside>

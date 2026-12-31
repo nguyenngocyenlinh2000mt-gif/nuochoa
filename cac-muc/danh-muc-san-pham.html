@@ -1,0 +1,49 @@
+<!-- ================= TIÊU ĐỀ TRANG BỘ SƯU TẬP ================= -->
+<section class="page-hero-band">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <a href="index.html">Trang chủ</a>
+      <span>/</span>
+      <span aria-current="page">Bộ sưu tập</span>
+    </nav>
+    <span class="section-eyebrow">BỘ SƯU TẬP NƯỚC HOA ĐỘC BẢN</span>
+    <h1 class="page-hero-title">Tuyệt Tác Hương Thơm <em>Maison Aura</em></h1>
+    <p class="page-hero-sub">
+      Mỗi chai nước hoa là một bản giao hưởng khứu giác được chế tác tỉ mỉ. Lọc theo nhóm hương hoặc chuyển trang để khám phá đầy đủ bộ sưu tập.
+    </p>
+  </div>
+</section>
+
+<!-- ================= DANH MỤC SẢN PHẨM & PHÂN TRANG ================= -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="catalog-toolbar reveal-on-scroll">
+      <div class="filter-pills" id="filterPills" role="tablist" aria-label="Lọc theo nhóm hương">
+        <button class="filter-pill is-active" data-filter="all">Tất cả (6)</button>
+        <button class="filter-pill" data-filter="woody">Gỗ &amp; Trầm</button>
+        <button class="filter-pill" data-filter="floral">Hoa Cỏ</button>
+        <button class="filter-pill" data-filter="citrus">Cam Chanh</button>
+        <button class="filter-pill" data-filter="amber">Hổ Phách</button>
+      </div>
+
+      <div class="sort-box">
+        <label for="sortSelect">Sắp xếp:</label>
+        <select id="sortSelect" aria-label="Sắp xếp sản phẩm">
+          <option value="featured">Nổi bật nhất</option>
+          <option value="price-asc">Giá: Thấp đến cao</option>
+          <option value="price-desc">Giá: Cao đến thấp</option>
+          <option value="longevity">Độ lưu hương lâu nhất</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="catalog-status-row">
+      <span id="catalogRangeText" class="catalog-range-text">Đang hiển thị 1–4 trong 6 sản phẩm</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- Thanh phân trang sản phẩm -->
+    <nav class="catalog-pagination" id="catalogPagination" aria-label="Phân trang sản phẩm"></nav>
+  </div>
+</section>

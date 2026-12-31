@@ -1,0 +1,239 @@
+<!-- ================= CỔNG KIỂM TRA QUYỀN ADMIN ================= -->
+<section class="admin-access-gate is-hidden" id="adminAccessGate">
+  <div class="gate-card">
+    <span class="section-eyebrow">KHU VỰC QUẢN TRỊ VIÊN</span>
+    <h1>Maison Aura Admin Atelier</h1>
+    <p>Trang này chỉ dành cho tài khoản Quản trị viên. Vui lòng đăng nhập bằng tài khoản Admin để quản lý sản phẩm, đơn hàng và người dùng.</p>
+    <div class="gate-actions">
+      <button type="button" class="btn btn-primary" id="gateOpenLoginBtn">Đăng nhập tài khoản Admin</button>
+      <a href="index.html" class="btn btn-dark">← Quay lại trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRANG QUẢN TRỊ ĐỘC LẬP ================= -->
+<section class="admin-page-shell is-hidden" id="adminOverlay" aria-label="Trang quản trị Maison Aura">
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <span class="brand-mark">A</span>
+      <div>
+        <strong>MAISON AURA</strong>
+        <small>ADMIN ATELIER</small>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <button type="button" class="admin-nav-btn is-active" data-admin-tab="overview">
+        <span>◈</span> Tổng quan &amp; Thống kê
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-tab="products">
+        <span>✦</span> Quản lý Sản phẩm
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-tab="orders">
+        <span>❖</span> Quản lý Đơn hàng
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-tab="users">
+        <span>❋</span> Tài khoản &amp; Khách hàng
+      </button>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a href="index.html" class="btn btn-outline-light btn-full" id="closeAdminBtn">← Quay lại cửa hàng</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <h2 id="adminViewTitle">Tổng Quan Cửa Hàng</h2>
+        <p id="adminViewSub">Theo dõi doanh thu, sản phẩm nước hoa và đơn hàng theo thời gian thực.</p>
+      </div>
+      <div class="admin-topbar-actions">
+        <button type="button" class="btn btn-primary" id="adminNewProductBtn">+ Thêm nước hoa mới</button>
+      </div>
+    </header>
+
+    <!-- Mục 1: Tổng quan -->
+    <div class="admin-panel" id="adminPanelOverview">
+      <div class="kpi-grid" id="adminKpiGrid"></div>
+      <div class="admin-charts-row">
+        <div class="admin-card">
+          <h3>Phân Bổ Sản Phẩm Theo Nhóm Hương</h3>
+          <div class="family-chart" id="adminFamilyChart"></div>
+        </div>
+        <div class="admin-card">
+          <h3>Đơn Hàng Gần Đây</h3>
+          <div class="recent-orders-list" id="adminRecentOrders"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mục 2: Quản lý sản phẩm -->
+    <div class="admin-panel is-hidden" id="adminPanelProducts">
+      <div class="admin-card">
+        <div class="admin-table-toolbar">
+          <input type="text" id="adminProductSearch" placeholder="Tìm sản phẩm trong kho..." />
+          <span class="table-count" id="adminProductCount">6 sản phẩm</span>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Nhóm hương</th>
+                <th>Nồng độ</th>
+                <th>Giá 50ml</th>
+                <th>Lưu hương</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mục 3: Quản lý đơn hàng -->
+    <div class="admin-panel is-hidden" id="adminPanelOrders">
+      <div class="admin-card">
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Chi tiết sản phẩm</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mục 4: Quản lý khách hàng -->
+    <div class="admin-panel is-hidden" id="adminPanelUsers">
+      <div class="admin-card">
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Số điện thoại</th>
+                <th>Vai trò</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHỈNH SỬA SẢN PHẨM ================= -->
+<div class="modal-backdrop" id="adminProdModalBackdrop" aria-hidden="true">
+  <div class="modal-card admin-prod-modal" role="dialog" aria-modal="true" aria-label="Chỉnh sửa sản phẩm">
+    <button type="button" class="modal-close" id="adminProdModalClose" aria-label="Đóng">✕</button>
+    <span class="section-eyebrow">QUẢN LÝ KHO HƯƠNG THƠM</span>
+    <h3 id="adminProdModalTitle">Thêm Nước Hoa Mới</h3>
+
+    <form id="adminProductForm" class="auth-form">
+      <input type="hidden" id="apId" />
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="apName">Tên nước hoa</label>
+          <input type="text" id="apName" placeholder="vd: Velvet Oud" required />
+        </div>
+        <div class="field-group">
+          <label for="apFamily">Nhóm hương</label>
+          <select id="apFamily">
+            <option value="woody">Gỗ &amp; Trầm Phương Đông</option>
+            <option value="floral">Hoa Cỏ Quyến Rũ</option>
+            <option value="citrus">Cam Chanh Tươi Mát</option>
+            <option value="amber">Hổ Phách Phương Đông</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="apSubtitle">Mô tả ngắn (Tagline)</label>
+        <input type="text" id="apSubtitle" placeholder="Hương gỗ trầm ấm hòa quyện hoa hồng..." required />
+      </div>
+
+      <div class="form-row-3">
+        <div class="field-group">
+          <label for="apConc">Nồng độ</label>
+          <input type="text" id="apConc" placeholder="Extrait de Parfum • 26%" required />
+        </div>
+        <div class="field-group">
+          <label for="apBadge">Nhãn (Badge)</label>
+          <input type="text" id="apBadge" placeholder="Mới ra mắt" required />
+        </div>
+        <div class="field-group">
+          <label for="apLongevity">Lưu hương (giờ)</label>
+          <input type="text" id="apLongevity" placeholder="10–12 giờ" required />
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="field-group">
+          <label for="apPrice30">Giá 30ml (₫)</label>
+          <input type="number" id="apPrice30" min="100000" step="10000" required />
+        </div>
+        <div class="field-group">
+          <label for="apPrice50">Giá 50ml (₫)</label>
+          <input type="number" id="apPrice50" min="100000" step="10000" required />
+        </div>
+        <div class="field-group">
+          <label for="apPrice100">Giá 100ml (₫)</label>
+          <input type="number" id="apPrice100" min="100000" step="10000" required />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="apImageSelect">Chọn ảnh chai có sẵn</label>
+          <select id="apImageSelect">
+            <option value="assets/prod-oud.jpg">Chai Obsidian (Midnight Oud)</option>
+            <option value="assets/prod-rose.jpg">Chai Rose Quartz (Rose Velours)</option>
+            <option value="assets/prod-neroli.jpg">Chai Thủy Tinh Trong (Citrus Neroli)</option>
+            <option value="assets/prod-santal.jpg">Chai Hổ Phách Nâu (Santal Noir)</option>
+            <option value="assets/prod-ambre.jpg">Chai Pha Lê Vàng (Ambre Doré)</option>
+            <option value="assets/prod-nuit.jpg">Chai Tím Than (Fleur de Nuit)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="apImageUpload">Hoặc tải ảnh mới từ máy</label>
+          <input type="file" id="apImageUpload" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="field-group">
+          <label for="apTopNotes">Hương đầu (cách bởi dấu phẩy)</label>
+          <input type="text" id="apTopNotes" placeholder="Cam Bergamot, Tiêu hồng" required />
+        </div>
+        <div class="field-group">
+          <label for="apHeartNotes">Hương giữa</label>
+          <input type="text" id="apHeartNotes" placeholder="Hoa hồng, Trầm hương" required />
+        </div>
+        <div class="field-group">
+          <label for="apBaseNotes">Hương cuối</label>
+          <input type="text" id="apBaseNotes" placeholder="Hổ phách, Xạ hương" required />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="apStory">Câu chuyện mùi hương</label>
+        <textarea id="apStory" rows="2" placeholder="Câu chuyện cảm hứng chế tác..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Lưu sản phẩm &amp; Đồng bộ cửa hàng</button>
+    </form>
+  </div>
+</div>

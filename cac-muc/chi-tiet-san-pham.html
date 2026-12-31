@@ -1,0 +1,120 @@
+<!-- ================= TIÊU ĐỀ TRANG THÔNG TIN SẢN PHẨM ================= -->
+<section class="page-hero-band compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <a href="index.html">Trang chủ</a>
+      <span>/</span>
+      <a href="san-pham.html">Bộ sưu tập</a>
+      <span>/</span>
+      <span id="detailBreadcrumbName" aria-current="page">Midnight Oud</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= CHI TIẾT SẢN PHẨM VÀ TẦNG HƯƠNG ================= -->
+<section class="product-info-section" id="product-info">
+  <div class="container">
+    <div class="section-header reveal-on-scroll">
+      <div>
+        <span class="section-eyebrow">PHÂN TÍCH MÙI HƯƠNG &amp; THÔNG TIN CHI TIẾT</span>
+        <h1 class="section-title">Khám Phá Kiến Trúc <em>Tầng Hương</em></h1>
+      </div>
+      <div class="spotlight-switcher" id="spotlightSwitcher" aria-label="Chọn nhanh sản phẩm để xem chi tiết"></div>
+    </div>
+
+    <div class="detail-showcase" id="detailShowcase">
+      <div class="detail-gallery reveal-on-scroll">
+        <div class="gallery-stage">
+          <div class="stage-aura-glow" aria-hidden="true"></div>
+          <span class="stage-badge" id="detailBadge">Bán chạy</span>
+          <img id="detailMainImg" src="assets/prod-oud.jpg" alt="Midnight Oud" class="stage-bottle-img" />
+          <div class="stage-floating-spec">
+            <span id="detailConcentration">Extrait de Parfum • 28%</span>
+          </div>
+        </div>
+
+        <div class="gallery-thumbs" id="detailThumbs"></div>
+      </div>
+
+      <div class="detail-content reveal-on-scroll" style="--delay: 120ms">
+        <div class="detail-meta-top">
+          <span class="detail-family" id="detailFamily">Nhóm hương: Gỗ &amp; Trầm Phương Đông</span>
+          <span class="detail-rating" id="detailRating">★ 4.9 (128 đánh giá)</span>
+        </div>
+
+        <h2 class="detail-title" id="detailTitle">Midnight Oud</h2>
+        <p class="detail-tagline" id="detailTagline">Vũ điệu trầm mặc của trầm hương cổ thụ và hổ phách hun khói</p>
+
+        <div class="detail-price-row">
+          <div class="detail-price" id="detailPrice">3.450.000₫</div>
+          <span class="detail-stock">● Còn hàng — Giao nhanh 24h</span>
+        </div>
+
+        <div class="detail-block">
+          <div class="block-label">Dung tích chai thủy tinh:</div>
+          <div class="volume-options" id="volumeOptions"></div>
+        </div>
+
+        <div class="detail-block">
+          <div class="block-label">Tháp tầng hương 3 lớp (Olfactory Pyramid):</div>
+          <div class="pyramid-list" id="pyramidList"></div>
+        </div>
+
+        <div class="performance-grid" id="performanceGrid">
+          <div class="perf-item">
+            <div class="perf-header">
+              <span>Độ lưu hương (Longevity)</span>
+              <strong id="longevityText">12–14 giờ</strong>
+            </div>
+            <div class="perf-bar"><span id="longevityFill" style="width: 94%"></span></div>
+          </div>
+          <div class="perf-item">
+            <div class="perf-header">
+              <span>Độ tỏa hương (Sillage)</span>
+              <strong id="sillageText">Trong vòng 2 mét</strong>
+            </div>
+            <div class="perf-bar"><span id="sillageFill" style="width: 88%"></span></div>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <div class="qty-stepper" aria-label="Số lượng">
+            <button type="button" id="detailQtyMinus" aria-label="Giảm số lượng">−</button>
+            <span id="detailQtyVal">1</span>
+            <button type="button" id="detailQtyPlus" aria-label="Tăng số lượng">+</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-add-main" id="detailAddToCartBtn">
+            <span>Thêm vào giỏ hàng</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h12l1 13H5L6 7z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="info-tabs-wrap">
+          <div class="info-tabs-nav" role="tablist">
+            <button class="info-tab-btn is-active" data-tab="story" role="tab" aria-selected="true">Mô tả &amp; Cảm hứng</button>
+            <button class="info-tab-btn" data-tab="specs" role="tab" aria-selected="false">Thông số &amp; Thành phần</button>
+            <button class="info-tab-btn" data-tab="care" role="tab" aria-selected="false">Cách xịt &amp; Bảo quản</button>
+          </div>
+          <div class="info-tab-panel" id="infoTabPanel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÁC MÙI HƯƠNG KHÁC ================= -->
+<section class="products-section related-section">
+  <div class="container">
+    <div class="section-header reveal-on-scroll">
+      <div>
+        <span class="section-eyebrow">GỢI Ý KHÁM PHÁ THÊM</span>
+        <h2 class="section-title">Các Tuyệt Tác <em>Cùng Bộ Sưu Tập</em></h2>
+      </div>
+      <a href="san-pham.html" class="btn btn-dark">Xem tất cả sản phẩm →</a>
+    </div>
+    <div class="product-grid" id="relatedPerfumesGrid"></div>
+  </div>
+</section>

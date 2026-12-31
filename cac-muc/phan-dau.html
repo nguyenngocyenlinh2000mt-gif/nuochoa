@@ -1,0 +1,124 @@
+<!-- Màn hình chờ -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-monogram">MA</span>
+      <span class="curtain-brand">MAISON AURA</span>
+      <span class="curtain-line"></span>
+    </div>
+  </div>
+
+  <!-- Thanh thông báo ưu đãi -->
+  <div class="announcement-bar" role="region" aria-label="Thông báo ưu đãi">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC ĐƠN TỪ 1.500.000₫</span>
+        <span class="dot">◆</span>
+        <span>TẶNG 2 MẪU THỬ 2ML KHI ĐẶT HÀNG TRỰC TUYẾN</span>
+        <span class="dot">◆</span>
+        <span>GÓI QUÀ LỤA THỦ CÔNG &amp; THIỆP VIẾT TAY MIỄN PHÍ</span>
+        <span class="dot">◆</span>
+        <span>TINH DẦU NHẬP KHẨU TỪ GRASSE, PHÁP — Ủ LẠNH 90 NGÀY</span>
+        <span class="dot">◆</span>
+      </div>
+      <div class="marquee-content" aria-hidden="true">
+        <span>MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC ĐƠN TỪ 1.500.000₫</span>
+        <span class="dot">◆</span>
+        <span>TẶNG 2 MẪU THỬ 2ML KHI ĐẶT HÀNG TRỰC TUYẾN</span>
+        <span class="dot">◆</span>
+        <span>GÓI QUÀ LỤA THỦ CÔNG &amp; THIỆP VIẾT TAY MIỄN PHÍ</span>
+        <span class="dot">◆</span>
+        <span>TINH DẦU NHẬP KHẨU TỪ GRASSE, PHÁP — Ủ LẠNH 90 NGÀY</span>
+        <span class="dot">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Đầu trang và điều hướng -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Maison Aura Trang chủ">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">
+          <strong>MAISON AURA</strong>
+          <small>HAUTE PARFUMERIE</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-link" data-nav="home">Trang chủ</a>
+        <a href="san-pham.html" class="nav-link" data-nav="products">Bộ sưu tập</a>
+        <a href="chi-tiet.html" class="nav-link" data-nav="detail">Thông tin sản phẩm</a>
+        <a href="nghe-thuat.html" class="nav-link" data-nav="craft">Nghệ thuật chế tác</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" id="searchToggle" aria-label="Tìm kiếm nước hoa" title="Tìm kiếm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Tài khoản và menu người dùng -->
+        <button class="account-btn" id="openAuthBtn" type="button" aria-label="Đăng nhập hoặc đăng ký">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" stroke-linecap="round" />
+          </svg>
+          <span class="account-label">Đăng nhập</span>
+        </button>
+
+        <div class="user-menu-wrap is-hidden" id="userMenuWrap">
+          <button class="user-pill-btn" id="userMenuBtn" type="button" aria-expanded="false">
+            <span class="user-avatar" id="userAvatar">MA</span>
+            <span class="user-name-short" id="userNameShort">Tài khoản</span>
+            <span class="role-badge is-hidden" id="userRoleBadge">ADMIN</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown" aria-hidden="true">
+            <div class="dropdown-header">
+              <strong id="dropdownUserName">Người dùng</strong>
+              <small id="dropdownUserEmail">email@maisonaura.vn</small>
+            </div>
+            <button type="button" class="dropdown-item" id="openProfileBtn">Hồ sơ &amp; Đơn hàng</button>
+            <a href="quan-tri.html" class="dropdown-item is-admin-only is-hidden" id="openAdminBtn">✦ Bảng quản trị Admin</a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn">Đăng xuất</button>
+          </div>
+        </div>
+
+        <button class="cart-btn" id="cartOpenBtn" aria-label="Mở giỏ hàng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+          <span class="cart-label">Giỏ hàng</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh tìm kiếm -->
+    <div class="search-drawer" id="searchDrawer" aria-hidden="true">
+      <form class="container search-drawer-inner" id="searchForm">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="Tìm theo tên nước hoa hoặc nốt hương (vd: Trầm hương, Hoa hồng, Cam bergamot...) rồi nhấn Enter" autocomplete="off" />
+        <button class="search-clear" id="searchClear" type="button">Đóng</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- Điều hướng trên điện thoại -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <nav class="mobile-nav-links">
+      <a href="index.html" data-nav="home">Trang chủ</a>
+      <a href="san-pham.html" data-nav="products">Bộ sưu tập</a>
+      <a href="chi-tiet.html" data-nav="detail">Thông tin sản phẩm</a>
+      <a href="nghe-thuat.html" data-nav="craft">Nghệ thuật chế tác</a>
+    </nav>
+  </div>

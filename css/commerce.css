@@ -1,0 +1,429 @@
+/* ==========================================================================
+   EDITORIAL CRAFTSMANSHIP SECTION
+   ========================================================================== */
+.craft-section {
+  padding: 96px 0;
+  background: var(--bg-white);
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.craft-visual {
+  position: relative;
+}
+
+.craft-img-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-soft);
+}
+
+.craft-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-luxury);
+}
+
+.craft-visual:hover .craft-img-frame img {
+  transform: scale(1.05);
+}
+
+.craft-stat-card {
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  background: var(--bg-obsidian);
+  color: var(--text-light);
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  max-width: 240px;
+  border: 1px solid rgba(197, 155, 95, 0.35);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--gold-light);
+  display: inline-block;
+}
+
+.stat-unit {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-left: 6px;
+  color: var(--gold);
+}
+
+.craft-stat-card p {
+  font-size: 0.78rem;
+  color: rgba(247, 242, 234, 0.75);
+  margin-top: 8px;
+}
+
+.craft-copy p {
+  color: var(--text-muted);
+  margin: 16px 0 26px;
+}
+
+.craft-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.metric-box strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--gold-dark);
+}
+
+.metric-box span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   NEWSLETTER & FOOTER
+   ========================================================================== */
+.newsletter-section {
+  padding: 76px 0;
+  background: var(--bg-obsidian);
+  color: var(--text-light);
+  text-align: center;
+}
+
+.newsletter-inner {
+  max-width: 620px;
+}
+
+.newsletter-inner h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.newsletter-inner p {
+  font-size: 0.92rem;
+  color: rgba(247, 242, 234, 0.74);
+  margin-bottom: 24px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+}
+
+.newsletter-form input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.site-footer {
+  background: #100E0C;
+  color: rgba(247, 242, 234, 0.75);
+  padding: 60px 0 28px;
+  font-size: 0.85rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-footer-name {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.site-footer h4 {
+  color: #fff;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.site-footer ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.site-footer a:hover {
+  color: var(--gold-light);
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: rgba(247, 242, 234, 0.5);
+}
+
+/* ==========================================================================
+   SLIDE-OVER CART DRAWER & TOAST
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 13, 11, 0.52);
+  backdrop-filter: blur(4px);
+  z-index: 950;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100%);
+  background: var(--bg-ivory);
+  z-index: 980;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.45s var(--ease-luxury);
+  box-shadow: -16px 0 48px rgba(0, 0, 0, 0.18);
+}
+
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+.cart-drawer-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-white);
+}
+
+.cart-drawer-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+.cart-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.close-drawer-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cart-free-ship {
+  padding: 14px 24px;
+  background: var(--bg-cream);
+  font-size: 0.8rem;
+}
+
+.ship-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(26, 22, 20, 0.1);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.ship-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold-dark);
+  transition: width 0.5s var(--ease-luxury);
+}
+
+.cart-items-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--text-muted);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 14px;
+  padding: 12px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  animation: fadeUpShort 0.35s var(--ease-luxury);
+}
+
+.cart-item img {
+  width: 74px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cart-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cart-item-top h4 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.cart-remove-btn {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.cart-item-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.cart-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.mini-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 2px 6px;
+  gap: 8px;
+}
+
+.mini-qty button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
+
+.cart-drawer-footer {
+  padding: 18px 24px 24px;
+  background: var(--bg-white);
+  border-top: 1px solid var(--border-soft);
+  display: grid;
+  gap: 14px;
+}
+
+.gift-wrap-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.cart-subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.cart-subtotal-row strong {
+  font-size: 1.25rem;
+}
+
+.btn-checkout {
+  width: 100%;
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1100;
+  display: grid;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--bg-obsidian);
+  color: var(--text-light);
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  font-size: 0.84rem;
+  box-shadow: var(--shadow-hover);
+  animation: toastIn 0.4s var(--ease-spring);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
